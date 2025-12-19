@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <title>Document</title>
+</head>
+<style>
+    body {
+        background-color: bisque;
+    }
+
+    button i {
+        font-size: 19px;
+    }
+
+    .area-total {
+        background-color: black;
+        position: absolute;
+        margin-top: 7%;
+        margin-left: 29%;
+        padding: 2% 4%;
+        border-radius: 10px;
+        border: 7px groove aqua;
+        box-shadow: 0px 10px 25px rgb(0, 0, 0);
+    }
+
+    .interface {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .interface .numeros {
+        margin-left: 21px;
+        margin-right: 21px;
+    }
+
+    .interface .numeros button {
+        width: 70px;
+        height: 30px;
+        margin-right: 2px;
+        margin-bottom: 5px;
+        border-radius: 10px;
+        font-size: 20px;
+        font-weight: 700;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+
+    .interface .operadores {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .interface .operadores button {
+        margin-bottom: 5px;
+        width: 60px;
+        height: 30px;
+        border-radius: 10px;
+        font-size: 20px;
+        font-weight: 700;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        text-align: center;
+    }
+
+    .area-total h2 {
+        background-color: rgb(0, 245, 131);
+        position: relative;
+        top: -13px;
+        left: 6px;
+        height: 30px;
+        border-radius: 10px;
+        padding: 2%;
+        font-size: 18px;
+        font-weight: 700;
+        font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        border: 4px groove rgb(0, 0, 0);
+    }
+
+    h4 {
+        color: aliceblue;
+    }
+
+    h4 span {
+        animation: cor 4s ease-in-out infinite;
+    }
+
+    @keyframes cor {
+        0% {
+            color: aqua;
+        }
+
+        50% {
+            color: red;
+        }
+
+        60% {
+            color: blueviolet;
+        }
+    }
+
+    header {
+        background-color: black;
+        position: relative;
+        top: -16px;
+        right: 8px;
+        width: 45.30rem;
+        height: 60px;
+    }
+
+    li{
+        list-style: none;
+        font-size: 21px;
+        font-weight: 700;
+    }
+    li span{
+        margin-left: 23px;
+    }
+    /* ================= RESPONSIVO ================= */
+
+/* Notebooks menores */
+@media (max-width: 1200px) {
+    .area-total {
+        margin-left: 20%;
+    }
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+    .area-total {
+        position: relative;
+        margin: 10% auto;
+        width: 70%;
+        padding: 3%;
+    }
+
+    header {
+        width: 100%;
+    }
+}
+
+/* Celulares */
+@media (max-width: 768px) {
+    body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav ul {
+        text-align: center;
+        padding: 0;
+    }
+
+    li {
+        font-size: 31px;
+    }
+
+    .area-total {
+        position: relative;
+        margin: 20% auto;
+        width: 50%;
+        padding: 4%;
+    }
+
+    .interface {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .interface .numeros {
+        margin: 0;
+        text-align: center;
+    }
+
+    .interface .numeros button,
+    .interface .operadores button {
+        width: 65px;
+        height: 35px;
+        font-size: 18px;
+    }
+
+    .interface .operadores {
+        flex-direction: row;
+        margin-top: 10px;
+        gap: 5px;
+    }
+
+    .area-total h2 {
+        font-size: 16px;
+        height: auto;
+    }
+}
+
+/* Celulares pequenos */
+@media (max-width: 480px) {
+    .area-total {
+        margin: 22% auto;
+        width: 66%;
+        padding: 8%;
+    }
+
+    .interface .numeros button,
+    .interface .operadores button {
+        width: 60px;
+        height: 32px;
+        font-size: 16px;
+    }
+
+    h4 {
+        text-align: center;
+        font-size: 16px;
+    }
+    .area-total h2{
+       height: 30px;
+    }
+}
+
+</style>
+
+<body>
+
+        <nav>
+            <ul>
+                <li ><span id="hora"></span></li>
+                <li id="data"></li>
+            </ul>
+        </nav>
+
+
+    <div class="area-total">
+        <div class="area-de-resultado">
+            <h2 id="result"></h2>
+        </div>
+        <div class="interface">
+            <div class="numeros">
+                <button id="num9">9</button>
+                <button id="num8">8</button>
+                <button id="num7">7</button>
+                <br>
+                <button id="num6">6</button>
+                <button id="num5">5</button>
+                <button id="num4">4</button>
+                <br>
+                <button id="num3">3</button>
+                <button id="num2">2</button>
+                <button id="num1">1</button>
+                <br>
+
+                <button id="delete"><i class="bi bi-arrow-right-square-fill"></i></button>
+
+                <button id="num0">0</button>
+
+                <button onclick="calcularResultado()">=</button>
+            </div>
+
+            <div class="operadores">
+                <button id="mais">+</button>
+                <button id="menos">-</button>
+                <button id="vezes">X</button>
+                <button id="dividir">/</button>
+            </div>
+        </div>
+        <h4>calcu<span>ladora</span></h4>
+    </div>
+
+
+
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"
+        integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js"
+        integrity="sha384-cuYeSxntonz0PPNlHhBs68uyIAVpIIOZZ5JqeqvYYIcEL727kskC66kF92t6Xl2V"
+        crossorigin="anonymous"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
